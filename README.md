@@ -22,22 +22,22 @@ Website bán nội thất cao cấp được xây dựng bằng Flask (Python) v
 
 **Cách 1: Script đầy đủ (khuyên dùng)**
 ```bash
-git clone https://github.com/your-username/luxury-furniture.git
-cd luxury-furniture
+git clone https://github.com/SkyjackerFWO/finalLY.git
+cd finalLY
 chmod +x setup.sh && ./setup.sh
 ```
 
 **Cách 2: One-liner siêu nhanh** ⚡
 ```bash
-git clone https://github.com/your-username/luxury-furniture.git && cd luxury-furniture && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt && python3 app.py
+git clone https://github.com/SkyjackerFWO/finalLY.git && cd finalLY && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt && python3 app.py
 ```
 
 ### Trên Windows:
 
 ```bash
 # Clone repository
-git clone https://github.com/your-username/luxury-furniture.git
-cd luxury-furniture
+git clone https://github.com/SkyjackerFWO/finalLY.git
+cd finalLY
 
 # Chạy script tự động
 setup.bat
@@ -56,8 +56,8 @@ setup.bat
 ### 1. Clone repository
 
 ```bash
-git clone https://github.com/your-username/luxury-furniture.git
-cd luxury-furniture
+git clone https://github.com/SkyjackerFWO/finalLY.git
+cd finalLY
 ```
 
 ### 2. Tạo virtual environment
@@ -188,8 +188,8 @@ Project này được phân phối dưới giấy phép MIT. Xem file `LICENSE` 
 
 **Your Name**
 
-- GitHub: [@your-username](https://github.com/your-username)
-- Email: your.email@example.com
+- GitHub: [@SkyjackerFWO](https://github.com/SkyjackerFWO)
+- Repository: [finalLY](https://github.com/SkyjackerFWO/finalLY)
 
 ## 🙏 Acknowledgments
 
@@ -201,9 +201,9 @@ Project này được phân phối dưới giấy phép MIT. Xem file `LICENSE` 
 
 Nếu bạn gặp vấn đề hoặc có câu hỏi:
 
-- 📧 Email: your.email@example.com
-- 🐛 Issues: [GitHub Issues](https://github.com/your-username/luxury-furniture/issues)
-- 💬 Discussions: [GitHub Discussions](https://github.com/your-username/luxury-furniture/discussions)
+- 🐛 Issues: [GitHub Issues](https://github.com/SkyjackerFWO/finalLY/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/SkyjackerFWO/finalLY/discussions)
+- ⭐ Star: [GitHub Repo](https://github.com/SkyjackerFWO/finalLY)
 
 ---
 
