@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Furniture - Website Nội Thất Cao Cấp</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Roboto',sans-serif;background:#f5eee7;color:#333;}
+  a{text-decoration:none;color:inherit;}
+  /* Button style chung */
+  button{cursor:pointer;margin-top:8px;padding:6px 12px;background:#8a6e5a;color:white;border:none;border-radius:5px;font-size:14px;transition:0.3s;}
+  button:hover{background:#6d5846;}
+
+  /* HEADER */
+  header{background:#8a6e5a;padding:20px 50px;color:white;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+  header h1{font-family:'Playfair Display',serif;font-size:30px;}
+  nav a{margin-left:25px;font-size:18px;transition:0.3s;}
+  nav a:hover{opacity:0.7;}
+  #cart-count {background: white; color: #8a6e5a; padding: 2px 8px; border-radius: 50%; font-size: 14px; font-weight: bold; margin-left: 5px;}
+
+  /* BANNER */
+  .banner{background:url('https://images.unsplash.com/photo-1598300052892-69f4fc5b23a3?auto=format&fit=crop&w=1980&q=80') no-repeat center/cover;height:600px;display:flex;justify-content:center;align-items:center;}
+  .banner h2{background:rgba(0,0,0,0.4);padding:25px 40px;color:white;font-size:45px;border-radius:10px;font-family:'Playfair Display', serif;text-align: center;}
+
+  /* 4 PHÒNG */
+  .room-section{padding:40px 50px;}
+  .room-row{display:flex;justify-content:space-between;gap:20px;flex-wrap: wrap;}
+  .room-card{width:23%;min-width: 250px; background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.15);transition:0.3s;text-align:center;}
+  .room-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+  .room-card img{width:100%;height:180px;object-fit:cover;}
+  .room-card p{padding:12px;font-weight:bold;color:#5a4634;font-size:18px;}
+
+  /* TITLES */
+  .title{margin:50px 0 20px 50px;font-size:32px;font-family:'Playfair Display', serif;color:#6d5846;}
+
+  /* SLIDER */
+  .slider-box{padding:0 50px 40px;position:relative;}
+  .slider-container{display:flex;overflow:hidden;width:100%;}
+  .slider-track{display:flex;transition:0.5s;}
+  .slider-item{min-width:300px;background:white;border-radius:15px;margin-right:20px;box-shadow:0 4px 12px rgba(0,0,0,0.1);overflow:hidden;text-align:center;padding-bottom:10px;}
+  .slider-item img{width:100%;height:200px;object-fit:cover;}
+  .slider-info{padding:15px;}
+  .arrow{position:absolute;top:40%;background:#8a6e5a;color:white;width:40px;height:40px;border-radius:50%;display:flex;justify-content:center;align-items:center;cursor:pointer;font-size:22px;transition:0.3s;z-index: 10;}
+  .arrow:hover{background:#6d5846;}
+  .left-arrow{left:10px;}
+  .right-arrow{right:10px;}
+
+  /* PRODUCT MAIN */
+  .product-intro{display:flex;gap:20px;padding:40px 50px;align-items:center;}
+  .product-intro:nth-child(even){flex-direction:row-reverse;}
+  .product-intro img{width:45%;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.2);}
+  .product-text{flex:1;font-size:18px;line-height:1.6;color:#5a4634;}
+  .product-text h3{font-family:'Playfair Display';margin-bottom:10px;font-size:26px;}
+  .price{font-weight: bold; color: #d35400; font-size: 20px; margin: 10px 0;}
+
+  /* --- CẬP NHẬT CSS GIỎ HÀNG --- */
+  #cart-box{padding:40px 50px; background: #fff; margin: 0 50px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);}
+  
+  /* Table styles */
+  .cart-table {width: 100%; border-collapse: collapse; margin-top: 20px;}
+  .cart-table th, .cart-table td {padding: 15px; text-align: left; border-bottom: 1px solid #eee;}
+  .cart-table th {background-color: #f9f9f9; color: #6d5846; font-family: 'Playfair Display', serif; font-size: 18px;}
+  .cart-table td {vertical-align: middle;}
+  
+  /* Nút tăng giảm số lượng */
+  .qty-btn {background: #eee; color: #333; width: 30px; height: 30px; padding: 0; border-radius: 50%; font-weight: bold; margin: 0 5px;}
+  .qty-btn:hover {background: #ddd;}
+  
+  /* Nút xóa */
+  .remove-btn {background: transparent; color: #e74c3c; font-size: 20px; padding: 0; margin: 0;}
+  .remove-btn:hover {background: transparent; color: #c0392b;}
+
+  /* Tổng tiền và Checkout */
+  .cart-footer {margin-top: 20px; text-align: right;}
+  .total-text {font-size: 24px; font-weight: bold; color: #6d5846; font-family: 'Playfair Display', serif;}
+  .checkout-btn {padding: 12px 30px; font-size: 18px; background: #27ae60; margin-top: 15px;}
+  .checkout-btn:hover {background: #219150;}
+
+  /* Thông báo Toast */
+  #toast {visibility: hidden; min-width: 250px; margin-left: -125px; background-color: #333; color: #fff; text-align: center; border-radius: 2px; padding: 16px; position: fixed; z-index: 1001; left: 50%; bottom: 30px; font-size: 17px; border-radius: 8px;}
+  #toast.show {visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s;}
+  @keyframes fadein {from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;}}
+  @keyframes fadeout {from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;}}
+
+  /* CONTACT */
+  .contact-box{padding:30px 50px;}
+  form{max-width:500px;display:flex;flex-direction:column;}
+  form input, form textarea{padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;}
+  form button{padding:12px;background:#8a6e5a;border:none;color:white;border-radius:8px;cursor:pointer;font-size:18px;}
+
+  /* FOOTER */
+  footer{margin-top:50px;background:#6d5846;color:white;padding:50px;display:flex;justify-content:space-between;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Luxury Furniture</h1>
+  <nav>
+    <a href="#home">Trang chủ</a>
+    <a href="#products">Sản phẩm</a>
+    <a href="#cart-box">Giỏ hàng <span id="cart-count">0</span></a>
+    <a href="#contact">Liên hệ</a>
+  </nav>
+</header>
+
+<section class="banner" id="home">
+  <h2>Không Gian Sống Sang Trọng & Tinh Tế</h2>
+</section>
+
+<div class="room-section">
+  <div class="room-row">
+    <div class="room-card">
+      <img src="https://as1.ftcdn.net/jpg/10/64/66/32/1000_F_1064663294_3He9x6ePNlAQEJouQZoJjdhdUDmXArwd.jpg">
+      <p>Phòng khách</p>
+    </div>
+    <div class="room-card">
+      <img src="https://flexfit.vn/wp-content/uploads/2020/09/ph%C3%B2ng-ng%E1%BB%A7-4.jpg">
+      <p>Phòng ngủ</p>
+    </div>
+    <div class="room-card">
+      <img src="https://xaynhasaigon.vn/wp-content/uploads/2018/08/A-Vinh-bep-an-v-1.jpg">
+      <p>Phòng ăn</p>
+    </div>
+    <div class="room-card">
+      <img src="https://www.closetsbydesign.com/wp-content/uploads/2018/10/CBD-Home-office_V3_03-1024x1024.jpg">
+      <p>Phòng làm việc</p>
+    </div>
+  </div>
+</div>
+
+<h3 class="title">Sản phẩm mới</h3>
+<div class="slider-box">
+  <div class="slider-container">
+    <div class="slider-track" id="new-track">
+
+      <div class="slider-item">
+        <img src="https://img5.su-cdn.com/cdn-cgi/image/width=600,height=600/mall/file/2021/10/09/35e8c5ec3280417eaeb2f8dad33e7662.jpg">
+        <div class="slider-info">
+          <b>Bàn trà đá Marble</b><br>
+          <span>12,000,000đ</span>
+          <button onclick="addToCart('Bàn trà đá Marble',12000000)">Thêm vào giỏ</button>
+        </div>
+      </div>
+
+      <div class="slider-item">
+        <img src="https://image.made-in-china.com/2f0j00FyflzWvKnIgH/Children-Reading-Light-Bedroom-Bedside-Lamp-Table-Lamp-Nightstand-Lamp.jpg">
+        <div class="slider-info">
+          <b>Đèn bàn gỗ Nordic</b><br>
+           <span>2,300,000đ</span>
+          <button onclick="addToCart('Đèn bàn gỗ Nordic',2300000)">Thêm vào giỏ</button>
+        </div>
+      </div>
+
+      <div class="slider-item">
+        <img src="https://decorrustic.com.vn/wp-content/uploads/2022/12/3-11.jpg">
+        <div class="slider-info">
+           <b>Tủ trang trí Premium</b><br>
+           <span>18,500,000đ</span>
+          <button onclick="addToCart('Tủ trang trí Premium',18500000)">Thêm vào giỏ</button>
+        </div>
+      </div>
+
+      <div class="slider-item">
+        <img src="https://image.made-in-china.com/2f0j00SnKVqfYGaQrl/European-Style-Log-Simple-Large-Area-Coffee-Table.webp">
+        <div class="slider-info">
+           <b>Bàn ăn gỗ sồi</b><br>
+           <span>15,000,000đ</span>
+          <button onclick="addToCart('Bàn ăn gỗ sồi',15000000)">Thêm vào giỏ</button>
+        </div>
+      </div>
+
+      </div>
+
+    </div>
+  </div>
+  <div class="arrow left-arrow" onclick="slideNew(-1)">❮</div>
+  <div class="arrow right-arrow" onclick="slideNew(1)">❯</div>
+</div>
+
+<h3 class="title">Sản phẩm phổ biến</h3>
+<div class="slider-box">
+  <div class="slider-container">
+    <div class="slider-track" id="popular-track">
+
+      <div class="slider-item">
+        <img src="https://cgmood.com/storage/previews/04-2022/114181/114181-317738.jpg">
+        <div class="slider-info">
+          <b>Ghế Armchair</b><br>
+          <span>8,200,000đ</span>
+          <button onclick="addToCart('Ghế Armchair sang trọng',8200000)">Thêm vào giỏ</button>
+        </div>
+      </div>
+
+      <div class="slider-item">
+        <img src="https://alexnld.com/wp-content/uploads/2020/12/cc2252ea-1952-4071-b374-5e51376531ee-500x500.jpg">
+        <div class="slider-info">
+           <b>Bàn làm việc Classic</b><br>
+           <span>9,800,000đ</span>
+          <button onclick="addToCart('Bàn làm việc Classic',9800000)">Thêm vào giỏ</button>
+        </div>
+      </div>
+
+      <div class="slider-item">
+        <img src="https://noithatxuatnhapkhau.com/wp-content/uploads/2024/01/Tribesigns-72-inch-Tall-Large-Open-Bookcases-Wood-Display-Shelving-Unit-Kids-Bookcase-For-Study-Room.webp">
+        <div class="slider-info">
+           <b>Tủ sách Vintage</b><br>
+           <span>7,500,000đ</span>
+          <button onclick="addToCart('Tủ sách Vintage',7500000)">Thêm vào giỏ</button>
+        </div>
+      </div>
+
+      <div class="slider-item">
+        <img src="https://th.bing.com/th/id/R.f2fdfee4c5ca48bf53cd58df638c190f?rik=3%2fFiQAo2%2b01b7w&riu=http%3a%2f%2fcanihome.vn%2fwp-content%2fuploads%2f2024%2f03%2fgiuong-ngu-chau-au4.jpg&ehk=OxqgaonHA5DJvO%2b1HIpLNLjDAiVpPsB9z%2fefOYsaFKo%3d&risl=&pid=ImgRaw&r=0">
+        <div class="slider-info">
+           <b>Giường ngủ châu Âu</b><br>
+           <span>30,000,000đ</span>
+          <button onclick="addToCart('Giường ngủ châu Âu',30000000)">Thêm vào giỏ</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="arrow left-arrow" onclick="slidePopular(-1)">❮</div>
+  <div class="arrow right-arrow" onclick="slidePopular(1)">❯</div>
+</div>
+
+<h3 class="title" id="products">Bộ sưu tập nội thất cao cấp</h3>
+
+<div class="product-intro">
+  <img src="https://media.karousell.com/media/photos/products/2024/7/5/dusten_modern_genuine_leather__1720193907_bd0f9ade.jpg">
+  <div class="product-text">
+    <h3>Sofa da Ý cao cấp</h3>
+    <p>Da cao cấp nhập khẩu Ý.</p>
+    <p class="price">25,000,000 VND</p>
+    <button onclick="addToCart('Sofa da Ý cao cấp',25000000)">Thêm vào giỏ</button>
+  </div>
+</div>
+
+<div class="product-intro">
+  <img src="https://res.litfad.com/site/img/item/2024/08/07/13631286/584x584.jpg">
+  <div class="product-text">
+    <h3>Bàn ăn gỗ sồi</h3>
+    <p>Phong cách Bắc Âu sang trọng, bền bỉ.</p>
+    <p class="price">15,000,000 VND</p>
+    <button onclick="addToCart('Bàn ăn gỗ sồi',15000000)">Thêm vào giỏ</button>
+  </div>
+</div>
+
+<div class="product-intro">
+  <img src="https://assets.wfcdn.com/im/97950228/resize-h600-w600%5Ecompr-r85/2662/266236105/Cannyn+Upholstered+Storage+Bed.jpg">
+  <div class="product-text">
+    <h3>Giường ngủ châu Âu</h3>
+    <p>Form dáng mềm mại & cực kỳ chắc chắn.</p>
+    <p class="price">30,000,000 VND</p>
+    <button onclick="addToCart('Giường ngủ châu Âu',30000000)">Thêm vào giỏ</button>
+  </div>
+</div>
+
+<section id="cart-box">
+  <h3 class="title" style="margin-left:0">Giỏ hàng của bạn</h3>
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Sản phẩm</th>
+        <th>Đơn giá</th>
+        <th>Số lượng</th>
+        <th>Thành tiền</th>
+        <th>Xóa</th>
+      </tr>
+    </thead>
+    <tbody id="cart-items">
+      </tbody>
+  </table>
+  <div id="empty-cart-msg" style="text-align:center; padding:20px; color:#888; display:none;">
+      Giỏ hàng hiện đang trống.
+  </div>
+  
+  <div class="cart-footer">
+    <p id="total-price" class="total-text">Tổng: 0 VND</p>
+    <button class="checkout-btn" onclick="checkout()">Thanh Toán Ngay</button>
+  </div>
+</section>
+
+<div id="toast">Đã thêm sản phẩm vào giỏ!</div>
+
+<section id="contact" class="contact-box">
+  <h3 class="title">Liên hệ</h3>
+  <form onsubmit="sendContact(event)">
+    <input type="text" placeholder="Họ và tên" required>
+    <input type="email" placeholder="Email" required>
+    <textarea rows="5" placeholder="Nội dung" required></textarea>
+    <button type="submit">Gửi</button>
+  </form>
+</section>
+
+<footer>
+  <div>
+    <h4>Thông tin liên hệ</h4>
+    <p>Email: contact@luxury.com</p>
+    <p>Hotline: 0123 456 789</p>
+  </div>
+  <div>
+    <h4>Địa chỉ</h4>
+    <p>123 Đường Nội Thất, Hà Nội</p>
+  </div>
+  <div>
+    <h4>Theo dõi</h4>
+    <p>Facebook | Instagram | TikTok</p>
+  </div>
+</footer>
+
+<script>
+// Khởi tạo giỏ hàng từ LocalStorage (nếu có)
+let cart = JSON.parse(localStorage.getItem('luxuryCart')) || [];
+updateCart();
+
+// Hàm thêm vào giỏ (được nâng cấp)
+function addToCart(name, price){
+  // Kiểm tra xem sản phẩm đã có trong giỏ chưa
+  let existingItem = cart.find(item => item.name === name);
+  
+  if(existingItem){
+    existingItem.quantity++; // Nếu có rồi thì tăng số lượng
+  } else {
+    cart.push({name, price, quantity: 1}); // Chưa có thì thêm mới
+  }
+  
+  saveCart(); // Lưu vào bộ nhớ
+  updateCart(); // Cập nhật giao diện
+  showToast("Đã thêm " + name + " vào giỏ!");
+}
+
+// Hàm cập nhật giao diện giỏ hàng
+function updateCart(){
+  const list = document.getElementById("cart-items");
+  const emptyMsg = document.getElementById("empty-cart-msg");
+  const countSpan = document.getElementById("cart-count");
+  
+  list.innerHTML = "";
+  let total = 0;
+  let totalCount = 0;
+
+  if(cart.length === 0){
+      emptyMsg.style.display = "block";
+  } else {
+      emptyMsg.style.display = "none";
+      cart.forEach((item, index)=>{
+        total += item.price * item.quantity;
+        totalCount += item.quantity;
+        
+        list.innerHTML += `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.price.toLocaleString()} đ</td>
+            <td>
+                <button class="qty-btn" onclick="changeQuantity(${index}, -1)">-</button>
+                ${item.quantity}
+                <button class="qty-btn" onclick="changeQuantity(${index}, 1)">+</button>
+            </td>
+            <td style="font-weight:bold; color:#8a6e5a;">
+                ${(item.price * item.quantity).toLocaleString()} đ
+            </td>
+            <td>
+                <button class="remove-btn" onclick="removeItem(${index})">🗑</button>
+            </td>
+          </tr>
+        `;
+      });
+  }
+
+  document.getElementById("total-price").innerHTML = "Tổng: " + total.toLocaleString() + " VND";
+  countSpan.innerText = totalCount;
+}
+
+// Hàm thay đổi số lượng (+/-)
+function changeQuantity(index, amount){
+    if(cart[index].quantity + amount > 0){
+        cart[index].quantity += amount;
+    } else {
+        // Nếu giảm xuống 0 thì hỏi có muốn xóa không
+        if(confirm("Bạn muốn xóa sản phẩm này khỏi giỏ?")){
+            cart.splice(index, 1);
+        }
+    }
+    saveCart();
+    updateCart();
+}
+
+// Hàm xóa sản phẩm
+function removeItem(index){
+    if(confirm("Xóa sản phẩm này?")){
+        cart.splice(index, 1);
+        saveCart();
+        updateCart();
+    }
+}
+
+// Hàm lưu giỏ hàng vào LocalStorage
+function saveCart(){
+    localStorage.setItem('luxuryCart', JSON.stringify(cart));
+}
+
+// Hàm thanh toán giả lập
+function checkout(){
+    if(cart.length === 0){
+        alert("Giỏ hàng đang trống!");
+        return;
+    }
+    alert("Cảm ơn bạn đã đặt hàng! Tổng tiền: " + document.getElementById("total-price").innerText);
+    cart = []; // Xóa giỏ hàng sau khi mua
+    saveCart();
+    updateCart();
+}
+
+// Hiển thị thông báo Toast
+function showToast(message) {
+  var x = document.getElementById("toast");
+  x.innerText = message;
+  x.className = "show";
+  setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+}
+
+// Các hàm Slider giữ nguyên
+function sendContact(e){
+  e.preventDefault();
+  alert("Cảm ơn bạn đã liên hệ!");
+  e.target.reset();
+}
+
+let newIndex = 0;
+let popularIndex = 0;
+
+function slideNew(direction){
+  const track = document.getElementById("new-track");
+  const items = track.children.length; // Số lượng item thực tế
+  newIndex += direction;
+  
+  // Logic loop (vòng lặp)
+  if(newIndex < 0) newIndex = items - 3; // Giả sử hiện 3 item
+  if(newIndex > items - 3) newIndex = 0;
+  
+  // Điều chỉnh logic này tùy thuộc vào số lượng ảnh bạn muốn hiển thị một lúc
+  // Ở đây tôi giữ logic đơn giản như cũ của bạn
+  track.style.transform = `translateX(${-newIndex * 320}px)`;
+}
+
+function slidePopular(direction){
+  const track = document.getElementById("popular-track");
+  const items = track.children.length;
+  popularIndex += direction;
+  
+  if(popularIndex < 0) popularIndex = items - 3;
+  if(popularIndex > items - 3) popularIndex = 0;
+  
+  track.style.transform = `translateX(${-popularIndex * 320}px)`;
+}
+</script>
+
+</body>
+</html>
